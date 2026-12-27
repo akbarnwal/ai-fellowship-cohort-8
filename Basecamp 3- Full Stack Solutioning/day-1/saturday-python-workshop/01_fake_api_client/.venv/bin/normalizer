@@ -1,0 +1,8 @@
+#!/bin/sh
+'''exec' "/Users/anilb@backbase.com/Documents/outskill/cohort-8/mine-repos/ai-fellowship-cohort-8/Basecamp 3- Full Stack Solutioning/day-1/saturday-python-workshop/01_fake_api_client/.venv/bin/python3" "$0" "$@"
+' '''
+import sys
+from charset_normalizer.cli import cli_detect
+if __name__ == '__main__':
+    sys.argv[0] = sys.argv[0].removesuffix('.exe')
+    sys.exit(cli_detect())

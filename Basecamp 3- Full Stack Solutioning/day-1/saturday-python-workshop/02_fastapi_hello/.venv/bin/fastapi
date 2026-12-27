@@ -1,0 +1,10 @@
+#!/bin/sh
+'''exec' "/Users/anilb@backbase.com/Documents/outskill/cohort-8/mine-repos/ai-fellowship-cohort-8/Basecamp 3- Full Stack Solutioning/day-1/saturday-python-workshop/02_fastapi_hello/.venv/bin/python" "$0" "$@"
+' '''
+# -*- coding: utf-8 -*-
+import re
+import sys
+from fastapi.cli import main
+if __name__ == '__main__':
+    sys.argv[0] = re.sub(r'(-script\.pyw|\.exe)?$', '', sys.argv[0])
+    sys.exit(main())
