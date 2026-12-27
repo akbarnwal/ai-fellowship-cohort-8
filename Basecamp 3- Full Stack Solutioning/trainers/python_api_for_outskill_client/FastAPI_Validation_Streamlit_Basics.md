@@ -1615,7 +1615,7 @@ python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
 
 **Terminal 2 — Streamlit Project 05**
 
-```bash
+```bash    
 cd saturday-python-workshop/05_streamlit_employee_prototype
 # Activate this project's .venv using the operating-system command in Section 3.3.
 python -m streamlit run app.py
