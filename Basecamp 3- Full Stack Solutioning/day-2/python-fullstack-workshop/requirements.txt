@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+streamlit
+# requests==2.32.4
+requests
+httpx
+pytest
