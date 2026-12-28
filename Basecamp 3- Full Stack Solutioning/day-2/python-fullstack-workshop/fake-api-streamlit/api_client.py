@@ -10,10 +10,11 @@ def get_users(limit: int = 30) -> list[dict]:
         url = f"{BASE_URL}/users",
         params={"limit": limit},
         timeout=TIMEOUT_SECONDS,
-    )
-    response.raise_for_status()
+    )   
+    response.raise_for_status()   
     payload = response.json()
     return payload.get("users", [])
+
 
 
 def get_products(limit: int = 30) -> list[dict]:

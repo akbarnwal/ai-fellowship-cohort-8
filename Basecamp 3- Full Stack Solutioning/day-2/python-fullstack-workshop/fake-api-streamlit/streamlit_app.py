@@ -22,9 +22,10 @@ try:
 
     user_tab, product_tab = st.tabs(["Users", "Products"])
 
-    with user_tab:
+    with user_tab:   
         st.subheader("User list")
         st.metric("Users returned", len(users))
+
 
         user_rows = [
             {
