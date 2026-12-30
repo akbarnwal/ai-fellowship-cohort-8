@@ -56,7 +56,8 @@ try:
                 "Rating": product.get("rating"),
                 "Stock": product.get("stock"),
                 "Brand": product.get("brand"),
-                "Rating" : product.get("reviews", {})[0].get("rating")
+                "Rating" : product.get("reviews", {})[0].get("rating"),
+                "Weight" : product.get("weight")
             }
             for product in products
         ]
