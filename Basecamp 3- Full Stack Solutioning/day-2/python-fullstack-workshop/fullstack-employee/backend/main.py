@@ -5,6 +5,7 @@ from backend.service import (
     create_employee,
     delete_employee,
     get_employee,
+    get_all_employees,
     list_employees,
 )
 
@@ -27,6 +28,11 @@ def read_employees(
     search: str | None = Query(default=None, max_length=60),
 ):
     return list_employees(search)
+
+@app.get("/get_all_employees", response_model= list[EmployeeOut])
+def get_all_employes():
+    return get_all_employees()
+    # return list_employees()
 
 @app.get("/employees/{employee_id}", response_model=EmployeeOut)
 def read_employee(employee_id: int):

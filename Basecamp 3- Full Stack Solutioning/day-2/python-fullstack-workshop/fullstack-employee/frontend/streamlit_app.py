@@ -17,7 +17,7 @@ with st.form("create_employee_form", clear_on_submit=True):
         name = st.text_input("Employee name")
         department = st.selectbox(
             "Department",
-            ["Engineering", "HR", "Finance", "Sales"],
+            ["Engineering", "HR", "Finance", "Sales","AI"],
         )
 
     with right:
@@ -33,6 +33,8 @@ with st.form("create_employee_form", clear_on_submit=True):
 if submitted:
     if len(name.strip()) < 2:
         st.error("Enter a name with at least two characters.")
+    elif salary > 100000:
+        st.error("Amount should less than or equal to the 100000")    
     else:
         new_employee = {
             "name": name.strip(),

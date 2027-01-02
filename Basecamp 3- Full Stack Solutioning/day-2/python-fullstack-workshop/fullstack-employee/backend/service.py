@@ -10,20 +10,26 @@ def reset_employees() -> None:
     global _employees, _next_employee_id
 
     _employees = {
-        1: {
-            "id": 1,
-            "name": "Ananya",
-            "department": "Engineering",
-            "salary": 75000.0,
-        },
-        2: {
-            "id": 2,
-            "name": "Rohan",
-            "department": "Finance",
-            "salary": 65000.0,
-        },
+        # 1: {
+        #     "id": 1,
+        #     "name": "Aanya",
+        #     "department": "Engineering",
+        #     "salary": 75000.0,
+        # },
+        # 2: {
+        #     "id": 2,
+        #     "name": "Rohan",
+        #     "department": "Finance",
+        #     "salary": 65000.0,
+        # },
+        # 3: {
+        #     "id": 3,
+        #     "name": "Anil",
+        #     "department": "AI",
+        #     "salary": 65000.0,
+        # },
     }
-    _next_employee_id = 3
+    _next_employee_id = 4
 
 def list_employees(search: str | None = None) -> list[dict]:
     """Return all employees, optionally filtered by name or department."""
@@ -39,7 +45,16 @@ def list_employees(search: str | None = None) -> list[dict]:
         ]
 
     # Return copies so callers do not directly modify the stored dictionaries.
-    return [dict(item) for item in records]
+    return [dict(item) for item in records] 
+
+def get_all_employees() -> list[dict]: 
+    records = list(_employees.values())
+    # if len(_employees) == 0:
+    #     return None
+    # else:
+    #     return [dict(item) for item in records]
+        # return records
+    return [dict(item) for item in records]    
 
 def get_employee(employee_id: int) -> dict | None:
     """Return one employee, or None if the ID does not exist."""

@@ -15,7 +15,17 @@ def test_list_employees_returns_seed_data():
     response = client.get("/employees")
 
     assert response.status_code == 200
-    assert len(response.json()) == 2
+    assert len(response.json()) == 3
+    
+def test_get_all_employees_returns_having_data():
+    response = client.get("/get_all_employees")
+    assert response.status_code == 200
+    assert len(response.json()) == 3    
+    
+def test_get_all_employees_returns_having_zero_data():
+    response = client.get("/get_all_employees")
+    assert response.status_code == 200
+    assert len(response.json()) == 0       
 
 def test_create_employee_returns_201():
     payload = {
@@ -28,7 +38,7 @@ def test_create_employee_returns_201():
 
     assert response.status_code == 201
     assert response.json()["name"] == "Meera"
-    assert response.json()["id"] == 3
+    assert response.json()["id"] == 4
 
 def test_invalid_salary_returns_422():
     payload = {
@@ -43,7 +53,7 @@ def test_invalid_salary_returns_422():
 
 def test_duplicate_employee_returns_409():
     payload = {
-        "name": "Ananya",
+        "name": "Aanya",
         "department": "Engineering",
         "salary": 80000,
     }
